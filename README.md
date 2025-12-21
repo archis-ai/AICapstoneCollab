@@ -137,3 +137,7 @@ ai-merchant/
 ## License
 
 MIT
+
+---
+
+**Author:** Sherif Yehia | **Repository:** [Merchant-AI-Assistant-2.0](https://github.com/Sherif-Y/Merchant-AI-Assistant-2.0)
