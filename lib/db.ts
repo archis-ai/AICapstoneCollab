@@ -21,7 +21,7 @@ export function getAllSkus(): SKU[] {
 }
 
 export function getSkuByNumber(sku_number: string): SKU | undefined {
-  return db.prepare('SELECT * FROM skus WHERE sku_number = ?').get(sku_number) as SKU | undefined;
+  return db.prepare('SELECT * FROM skus WHERE UPPER(sku_number) = UPPER(?)').get(sku_number) as SKU | undefined;
 }
 
 export default db;

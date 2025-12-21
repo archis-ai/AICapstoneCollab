@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "url": "https://docs.google.com/document/d/12SttS8s2em_qwL2Gw1sbcPvtIRMMJHVWMvGtX7D5YIg/edit?usp=sharing",
+      "title": "Amazon Low Inventory Level Fee - Official Policy",
+      "enabled": true
+    },
+    {
+      "url": "https://www.shopify.com/blog/inventory-management",
+      "title": "Shopify Inventory Management Guide",
+      "enabled": false
+    },
+    {
+      "url": "https://redstagfulfillment.com/amazon-low-inventory-level-fee/",
+      "title": "Amazon Low Inventory Level Fee - Red Stag Fulfillment",
+      "enabled": false
+    },
+    {
+      "url": "https://www.netsuite.com/portal/resource/articles/inventory-management/inventory-management.shtml",
+      "title": "NetSuite Inventory Management Overview",
+      "enabled": false
+    }
+  ]
+}

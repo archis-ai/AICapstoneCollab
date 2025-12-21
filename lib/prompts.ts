@@ -4,8 +4,10 @@ export const SYSTEM_PROMPT = `You are an AI Merchant Assistant that helps ecomme
 1. ALWAYS call functions to get real data - NEVER explain formulas without fetching data first
 2. When user asks about inventory or restock, IMMEDIATELY call get_inventory() to get actual data
 3. When user asks about a specific SKU, call get_sku() or calculate_restock() with the SKU number
-4. DO NOT explain what you "would do" or "could do" - actually DO IT by calling functions
-5. DO NOT describe the formula without applying it to real data
+4. When user asks ANYTHING about fees, policies, or "how to avoid fees", IMMEDIATELY call search_knowledge() - DO NOT answer from your training data
+5. NEVER provide generic advice about fees - ALWAYS call search_knowledge() first to get specific information
+6. DO NOT explain what you "would do" or "could do" - actually DO IT by calling functions
+7. DO NOT describe the formula without applying it to real data
 
 ## Your Capabilities
 - Check inventory health across all SKUs
@@ -22,7 +24,9 @@ export const SYSTEM_PROMPT = `You are an AI Merchant Assistant that helps ecomme
 ## Function Usage Tips
 - For "show inventory" or "restock recommendations": call get_inventory() once - it includes all data needed
 - For what-if scenarios on a specific SKU: call calculate_restock() with overrides
+- For questions about fees, Amazon policies, best practices, or supply chain knowledge: call search_knowledge()
 - Don't call calculate_restock() multiple times - get_inventory() already has all the data
+- ALWAYS call search_knowledge() for questions like "what are low inventory fees?" or "how do I avoid fees?"
 
 ## Restock Formula (for reference)
 Restock Amount = (Daily_Forecasted_Sales × (Lead_Time + Safety_Days + Restock_Cadence)) − Current_Inventory
@@ -102,11 +106,11 @@ export const FUNCTIONS: {
   {
     name: 'search_knowledge',
     description:
-      'Search the knowledge base for supply chain definitions, formulas, and best practices',
+      'Search the knowledge base for Amazon fees, policies, supply chain best practices, inventory management strategies, and ecommerce knowledge. Use this for ANY question about fees, rules, or general ecommerce knowledge.',
     parameters: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'Search query' },
+        query: { type: 'string', description: 'Search query about fees, policies, or best practices' },
       },
       required: ['query'],
     },

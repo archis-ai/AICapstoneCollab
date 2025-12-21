@@ -6,6 +6,8 @@ const nextConfig = {
       '@chroma-core/default-embed',
       'onnxruntime-node',
       'better-sqlite3',
+      'pdf-parse',
+      'pdfjs-dist',
     ],
   },
   webpack: (config, { isServer }) => {

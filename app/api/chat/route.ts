@@ -60,6 +60,9 @@ export async function POST(req: NextRequest) {
 
       // If no function call, return the response
       if (!assistantMessage.function_call) {
+        console.log('⚠️  NO FUNCTION CALL - AI responding directly');
+        console.log('User message:', message);
+        console.log('AI response:', assistantMessage.content);
         return NextResponse.json({
           response: assistantMessage.content,
         });
@@ -68,12 +71,20 @@ export async function POST(req: NextRequest) {
       // Execute the function
       const functionName = assistantMessage.function_call.name;
       const functionArgs = JSON.parse(assistantMessage.function_call.arguments);
+
+      console.log(`✅ FUNCTION CALL: ${functionName}`);
+      console.log('   Arguments:', JSON.stringify(functionArgs, null, 2));
+
       const functionResult = await executeFunction(functionName, functionArgs);
+
+      console.log('   Result:', typeof functionResult === 'object'
+        ? `${Array.isArray(functionResult) ? functionResult.length : Object.keys(functionResult as object).length} items`
+        : functionResult);
 
       // Add assistant message with function call to conversation
       messages.push({
         role: 'assistant',
-        content: null,
+        content: '',
         function_call: assistantMessage.function_call,
       });
 
@@ -81,7 +92,9 @@ export async function POST(req: NextRequest) {
       messages.push({
         role: 'function',
         name: functionName,
-        content: JSON.stringify(functionResult),
+        content: functionResult !== null && functionResult !== undefined
+          ? JSON.stringify(functionResult)
+          : JSON.stringify({ error: 'No data found' }),
       });
 
       functionCallCount++;
